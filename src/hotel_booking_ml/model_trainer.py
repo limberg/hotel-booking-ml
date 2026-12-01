@@ -5,7 +5,10 @@ from pathlib import Path
 import joblib
 import pandas as pd
 from sklearn.base import BaseEstimator
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import Pipeline
+from sklearn.tree import DecisionTreeClassifier
 
 from hotel_booking_ml.config import MODELS_TESTS_DIR
 from hotel_booking_ml.data_loader import (
@@ -13,6 +16,7 @@ from hotel_booking_ml.data_loader import (
     load_raw_data,
     split_data,
 )
+from hotel_booking_ml.evaluator import evaluate_models
 from hotel_booking_ml.preprocessing import build_preprocessor
 
 
@@ -22,7 +26,18 @@ def get_models() -> dict:
     Returns:
         dict: Nombre del modelo -> estimador de scikit-learn sin entrenar.
     """
-    return {}
+    return {
+        "logistic_regression": LogisticRegression(
+            max_iter=1000,
+            random_state=42,
+        ),
+        "decision_tree": DecisionTreeClassifier(
+            random_state=42,
+        ),
+        "random_forest": RandomForestClassifier(
+            random_state=42,
+        ),
+    }
 
 
 def save_model(modelo: Pipeline, nombre: str) -> Path:
@@ -81,15 +96,32 @@ def main() -> dict:
     Returns:
         dict: Nombre del modelo -> Pipeline entrenado.
     """
+    # 1. Cargar datos
     df = load_raw_data()
+
+    # 2. Limpieza
     df_limpio = clean_data(df)
+
+    # 3. Separar entrenamiento y prueba
     X_train, X_test, y_train, y_test = split_data(df_limpio)
 
+    # 4. Entrenar modelos
     modelos_entrenados = {}
     for nombre, estimador in get_models().items():
         modelos_entrenados[nombre] = train_model(
             nombre, estimador, X_train, y_train
         )
+
+    # 5. Evaluar modelos
+    results_df = evaluate_models(
+        models=modelos_entrenados,
+        X_test=X_test,
+        y_test=y_test,
+    )
+
+    # 6. Mostrar resultados
+    print("\nResultados de la evaluación:")
+    print(results_df.round(4))
 
     return modelos_entrenados
 
