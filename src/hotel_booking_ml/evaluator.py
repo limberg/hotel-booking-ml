@@ -1,0 +1,189 @@
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+from sklearn.base import BaseEstimator
+from sklearn.metrics import (
+    ConfusionMatrixDisplay,
+    accuracy_score,
+    f1_score,
+    precision_score,
+    recall_score,
+    roc_auc_score,
+    roc_curve,
+)
+
+from hotel_booking_ml.config import (
+    FIGURES_DIR,
+    METRICS_DIR,
+    RESULTS_TABLE_PATH,
+)
+
+
+def get_prediction_probabilities(
+    model: BaseEstimator,
+    X_test: pd.DataFrame,
+) -> np.ndarray:
+    """Obtiene las probabilidades de cancelación."""
+    classes = list(model.classes_)
+    positive_index = classes.index(1)
+
+    return model.predict_proba(X_test)[:, positive_index]
+
+
+def plot_confusion_matrix(
+    y_test: pd.Series,
+    y_pred: np.ndarray,
+    model_name: str,
+) -> None:
+    """Genera y guarda la matriz de confusion."""
+
+    FIGURES_DIR.mkdir(parents=True, exist_ok=True)
+
+    fig, ax = plt.subplots(figsize=(6, 5))
+
+    ConfusionMatrixDisplay.from_predictions(
+        y_test,
+        y_pred,
+        labels=[0, 1],
+        display_labels=["No cancelada", "Cancelada"],
+        cmap="Blues",
+        values_format="d",
+        ax=ax,
+    )
+
+    ax.set_title(f"Matriz de confusion - {model_name}")
+
+    fig.tight_layout()
+
+    fig.savefig(FIGURES_DIR / f"{model_name}_confusion_matrix.png")
+
+    plt.close(fig)
+
+
+def plot_roc_curves(
+    models: dict,
+    X_test: pd.DataFrame,
+    y_test: pd.Series,
+) -> None:
+    """Genera una curva ROC comparativa de todos los modelos."""
+
+    FIGURES_DIR.mkdir(parents=True, exist_ok=True)
+
+    fig, ax = plt.subplots(figsize=(9, 7))
+
+    for model_name, model in models.items():
+        # Obtener probabilidades de cancelación
+        y_prob = get_prediction_probabilities(
+            model,
+            X_test,
+        )
+
+        # Calcular puntos de la curva ROC
+        fpr, tpr, thresholds = roc_curve(
+            y_test,
+            y_prob,
+            pos_label=1,
+        )
+
+        # Calcular AUC
+        roc_auc = roc_auc_score(y_test, y_prob)
+
+        # Dibujar curva
+        ax.plot(
+            fpr,
+            tpr,
+            label=f"{model_name} (AUC = {roc_auc:.3f})",
+        )
+
+    # Línea de referencia: clasificador aleatorio
+    ax.plot(
+        [0, 1],
+        [0, 1],
+        linestyle="--",
+        label="Clasificador aleatorio",
+    )
+
+    ax.set_title("Comparación de curvas ROC")
+    ax.set_xlabel("False Positive Rate (FPR)")
+    ax.set_ylabel("True Positive Rate (TPR)")
+
+    ax.legend(loc="lower right")
+    ax.grid(alpha=0.3)
+
+    fig.tight_layout()
+
+    fig.savefig(
+        FIGURES_DIR / "roc_curve_comparison.png",
+        dpi=300,
+        bbox_inches="tight",
+    )
+
+    plt.close(fig)
+
+
+def evaluate_model(
+    model: BaseEstimator,
+    X_test: pd.DataFrame,
+    y_test: pd.Series,
+    model_name: str,
+) -> dict:
+    """Evalua un modelo y devuelve sus metricas."""
+
+    y_pred = model.predict(X_test)
+    y_prob = get_prediction_probabilities(model, X_test)
+
+    metrics = {
+        "accuracy": accuracy_score(y_test, y_pred),
+        "precision": precision_score(y_test, y_pred, zero_division=0),
+        "recall": recall_score(y_test, y_pred, zero_division=0),
+        "f1_score": f1_score(y_test, y_pred, zero_division=0),
+        "roc_auc": roc_auc_score(y_test, y_prob),
+    }
+
+    plot_confusion_matrix(
+        y_test,
+        y_pred,
+        model_name,
+    )
+
+    return metrics
+
+
+def evaluate_models(
+    models: dict,
+    X_test: pd.DataFrame,
+    y_test: pd.Series,
+) -> pd.DataFrame:
+    """Evalua todos los modelos y compara sus resultados."""
+
+    METRICS_DIR.mkdir(parents=True, exist_ok=True)
+    FIGURES_DIR.mkdir(parents=True, exist_ok=True)
+
+    results = {}
+
+    for model_name, model in models.items():
+        print(f"Evaluando {model_name}...")
+
+        results[model_name] = evaluate_model(
+            model,
+            X_test,
+            y_test,
+            model_name,
+        )
+
+    results_df = pd.DataFrame(results).T
+    results_df.index.name = "model"
+
+    results_df.to_csv(RESULTS_TABLE_PATH)
+
+    # Generar curva ROC comparativa
+    plot_roc_curves(
+        models,
+        X_test,
+        y_test,
+    )
+
+    print(f"Métricas guardadas en: {RESULTS_TABLE_PATH}")
+    print("Curva ROC comparativa generada.")
+
+    return results_df

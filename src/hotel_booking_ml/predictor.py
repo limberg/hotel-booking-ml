@@ -1,0 +1,59 @@
+import joblib
+import pandas as pd
+from sklearn.pipeline import Pipeline
+
+from hotel_booking_ml.config import MODELS_TESTS_DIR
+
+
+def load_model(model_name: str) -> Pipeline:
+    """Carga un modelo previamente entrenado."""
+
+    model_path = MODELS_TESTS_DIR / f"{model_name}.pkl"
+
+    if not model_path.exists():
+        raise FileNotFoundError(f"Model not found: {model_path}")
+
+    return joblib.load(model_path)
+
+
+def predict_bookings(
+    model: Pipeline,
+    bookings: pd.DataFrame,
+) -> pd.DataFrame:
+    """Predice la cancelación de nuevas reservas."""
+
+    if not isinstance(bookings, pd.DataFrame):
+        raise TypeError("bookings must be a DataFrame")
+
+    if bookings.empty:
+        raise ValueError("No bookings provided")
+
+    predictions = model.predict(bookings)
+
+    probabilities = model.predict_proba(bookings)[:, 1]
+
+    results = pd.DataFrame(index=bookings.index)
+
+    results["prediction"] = predictions
+
+    results["prediction_label"] = results["prediction"].map(
+        {
+            0: "No cancelada",
+            1: "Cancelada",
+        }
+    )
+
+    results["cancellation_probability"] = probabilities
+
+    return results
+
+
+def predict_with_saved_model(
+    model_name: str,
+    bookings: pd.DataFrame,
+) -> pd.DataFrame:
+    """Carga un modelo y realiza predicciones."""
+
+    model = load_model(model_name)
+
+    return predict_bookings(model, bookings)
