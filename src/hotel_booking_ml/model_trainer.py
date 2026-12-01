@@ -9,14 +9,21 @@ from sklearn.ensemble import RandomForestClassifier
 from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import Pipeline
 from sklearn.tree import DecisionTreeClassifier
+from xgboost import XGBClassifier
 
-from hotel_booking_ml.config import MODELS_TESTS_DIR
+from hotel_booking_ml.config import (
+    MODELS_TESTS_DIR,
+    NEURAL_NETWORK_PARAMS,
+    RANDOM_STATE,
+    XGBOOST_PARAMS,
+)
 from hotel_booking_ml.data_loader import (
     clean_data,
     load_raw_data,
     split_data,
 )
 from hotel_booking_ml.evaluator import evaluate_models
+from hotel_booking_ml.neural_network import KerasNeuralNetwork
 from hotel_booking_ml.preprocessing import build_preprocessor
 
 
@@ -36,6 +43,14 @@ def get_models() -> dict:
         ),
         "random_forest": RandomForestClassifier(
             random_state=42,
+        ),
+        "xgboost": XGBClassifier(
+            **XGBOOST_PARAMS,
+            random_state=RANDOM_STATE,
+        ),
+        "neural_network": KerasNeuralNetwork(
+            **NEURAL_NETWORK_PARAMS,
+            random_state=RANDOM_STATE,
         ),
     }
 

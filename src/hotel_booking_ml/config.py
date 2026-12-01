@@ -87,3 +87,19 @@ FEATURE_COLS = NUMERIC_COLS + BINARY_COLS + CATEGORICAL_COLS
 
 # Preprocesado
 ONEHOT_MIN_FREQUENCY = 100
+
+XGBOOST_PARAMS = {
+    "n_estimators": 300,
+    "max_depth": 3,
+    "learning_rate": 0.1,
+    "eval_metric": "logloss",
+}
+
+NEURAL_NETWORK_PARAMS = {
+    "units_h1": 64,
+    "units_h2": 32,
+    "dropout": 0.3,
+    "epochs": 100,
+    "batch_size": 32,
+    "patience": 10,
+}
