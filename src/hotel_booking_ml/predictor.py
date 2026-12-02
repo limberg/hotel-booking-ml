@@ -3,6 +3,7 @@ import pandas as pd
 from sklearn.pipeline import Pipeline
 
 from hotel_booking_ml.config import MODELS_TESTS_DIR
+from hotel_booking_ml.data_loader import prepare_features
 
 
 def load_model(model_name: str) -> Pipeline:
@@ -28,9 +29,11 @@ def predict_bookings(
     if bookings.empty:
         raise ValueError("No bookings provided")
 
-    predictions = model.predict(bookings)
+    bookings_prepared = prepare_features(bookings)
 
-    probabilities = model.predict_proba(bookings)[:, 1]
+    predictions = model.predict(bookings_prepared)
+
+    probabilities = model.predict_proba(bookings_prepared)[:, 1]
 
     results = pd.DataFrame(index=bookings.index)
 

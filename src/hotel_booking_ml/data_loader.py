@@ -44,6 +44,9 @@ def agent_a_texto(valor: float) -> str:
     """
     if pd.isna(valor):
         return AGENT_MISSING_LABEL
+    # Si ya viene como texto (reserva ya preparada), lo dejamos igual
+    if isinstance(valor, str):
+        return valor
     return str(int(valor))
 
 
@@ -69,7 +72,9 @@ def prepare_features(df: pd.DataFrame) -> pd.DataFrame:
     df["agent"] = df["agent"].apply(agent_a_texto)
 
     # company, me quedo solo con si tiene empresa o no
-    df[HAS_COMPANY_COL] = df[COMPANY_COL].notna().astype(int)
+    # (si la reserva ya viene preparada, ya tiene tiene_empresa)
+    if COMPANY_COL in df.columns:
+        df[HAS_COMPANY_COL] = df[COMPANY_COL].notna().astype(int)
 
     # Quito las columnas de fuga de información y el ID de la empresa
     df = df.drop(columns=LEAKAGE_COLS + [COMPANY_COL], errors="ignore")
