@@ -113,7 +113,7 @@ Resultados de los 5 modelos sobre el grupo de test:
 | XGBoost | 0,839 | 0,751 | 0,627 | 0,684 | 0,902 |
 | Red neuronal (Keras) | 0,843 | 0,751 | **0,648** | 0,696 | 0,906 |
 
-La accuracy sola no nos vale, porque si dijéramos siempre "no cancela" ya acertaríamos un 72 %. Por eso nos fijamos sobre todo en el F1 de las canceladas y en el AUC-ROC.
+La accuracy sola no nos vale, porque si dijéramos siempre "no cancela" ya acertaríamos un 72%. Por eso nos fijamos sobre todo en el F1 de las canceladas y en el AUC-ROC.
 
 En `notebooks/exploration/pruebas_modelos.ipynb` probamos otros hiperparámetros y `GridSearchCV` con la regresión logística, el árbol y el Random Forest. El árbol mejora bastante, pero el Random Forest con los parámetros por defecto sigue siendo el mejor.
 
@@ -123,4 +123,4 @@ En `notebooks/exploration/pruebas_modelos.ipynb` probamos otros hiperparámetros
 - La regresión logística es la que peor detecta las cancelaciones con un recall de 0,51.
 - El árbol de decisión solo tiene el AUC más bajo. Seguramente sobreajusta, porque crece sin límite de profundidad. Al juntar muchos árboles con Random Forest el problema se reduce.
 - Todos los modelos tienen más problemas con el recall que con la precision, de las cancelaciones reales, cuántas se detectan.
-- Limitaciones: `Non Refund` cancela casi siempre (94,7 %), y casi todas esas reservas son de Portugal, así que puede que no generalice a otros hoteles. Además, algunos duplicados que quitamos podrían ser reservas reales distintas, porque no hay un ID de reserva.
+- Limitaciones: `Non Refund` cancela casi siempre (94,7%), y casi todas esas reservas son de Portugal, así que puede que no generalice a otros hoteles. Además, algunos duplicados que quitamos podrían ser reservas reales distintas, porque no hay un ID de reserva.
