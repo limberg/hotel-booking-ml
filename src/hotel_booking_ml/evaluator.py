@@ -23,7 +23,18 @@ def get_prediction_probabilities(
     model: BaseEstimator,
     X_test: pd.DataFrame,
 ) -> np.ndarray:
-    """Obtiene las probabilidades de cancelación."""
+    """Obtiene las probabilidades de cancelación.
+
+    Args:
+        model (BaseEstimator):
+            Modelo entrenado que debe implementar predict_proba().
+        X_test (pd.DataFrame):
+            Conjunto de datos de prueba con las variables predictoras.
+
+    Returns:
+        np.ndarray: Array con la probabilidad de cancelación
+        para cada observación.
+    """
     classes = list(model.classes_)
     positive_index = classes.index(1)
 
@@ -35,7 +46,19 @@ def plot_confusion_matrix(
     y_pred: np.ndarray,
     model_name: str,
 ) -> None:
-    """Genera y guarda la matriz de confusion."""
+    """Genera y guarda la matriz de confusion.
+
+    Args:
+        y_test (pd.Series):
+            Valores reales de la variable objetivo.
+        y_pred (np.ndarray):
+            Predicciones del modelo (0 o 1).
+        model_name (str):
+            Nombre del modelo, usado para el título y el nombre del archivo.
+
+    Return:
+        None: Nada solo guarda la figura en la carpeta FIGURES_DIR.
+    """
 
     FIGURES_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -65,7 +88,20 @@ def plot_roc_curves(
     X_test: pd.DataFrame,
     y_test: pd.Series,
 ) -> None:
-    """Genera una curva ROC comparativa de todos los modelos."""
+    """Genera una curva ROC comparativa de todos los modelos.
+
+    Args:
+        models (dict):
+            Diccionario con nombre del modelo -> modelo entrenado.
+        X_test (pd.DataFrame):
+            Conjunto de prueba con las variables predictoras.
+        y_test (pd.Series):
+            Valores reales de la variable objetivo.
+
+    Return:
+        None
+        Guarda la figura ROC en FIGURES_DIR.
+    """
 
     FIGURES_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -127,7 +163,22 @@ def evaluate_model(
     y_test: pd.Series,
     model_name: str,
 ) -> dict:
-    """Evalua un modelo y devuelve sus metricas."""
+    """Evalua un modelo y devuelve sus metricas.
+
+    Args:
+        model (BaseEstimator):
+            Modelo entrenado ya ajustado con fit().
+        X_test (pd.DataFrame):
+            Variables predictoras del conjunto de prueba.
+        y_test (pd.Series):
+            Variable objetivo real del conjunto de prueba.
+        model_name (str):
+            Nombre del modelo, usado para identificar resultados y figuras.
+
+    Return:
+        dict: Diccionario con las métricas del modelo:
+            accuracy, precision, recall, f1_score y roc_auc.
+    """
 
     y_pred = model.predict(X_test)
     y_prob = get_prediction_probabilities(model, X_test)
@@ -154,7 +205,20 @@ def evaluate_models(
     X_test: pd.DataFrame,
     y_test: pd.Series,
 ) -> pd.DataFrame:
-    """Evalua todos los modelos y compara sus resultados."""
+    """Evalua todos los modelos y compara sus resultados.
+
+    Args:
+        models (dict):
+            Diccionario con nombre del modelo -> modelo entrenado.
+        X_train (pd.DataFrame):
+            Conjunto de prueba con las variables predictoras.
+        y_train (pd.Series):
+            Valores reales de la variable objetivo.
+
+    Returns:
+            pd.Dataframe:
+                Tabla con las métricas de todos los modelos evaluados..
+    """
 
     METRICS_DIR.mkdir(parents=True, exist_ok=True)
     FIGURES_DIR.mkdir(parents=True, exist_ok=True)

@@ -7,7 +7,17 @@ from hotel_booking_ml.data_loader import prepare_features
 
 
 def load_model(model_name: str) -> Pipeline:
-    """Carga un modelo previamente entrenado."""
+    """Carga un modelo previamente entrenado.
+
+    Args:
+        model_name (str):
+            Nombre del modelo guardado, por ejemplo:
+            'logistic_regression', 'decision_tree', etc.
+
+    Return:
+        Pipeline:
+            Pipeline entrenado y guardado en formato .pkl.
+    """
 
     model_path = MODELS_TESTS_DIR / f"{model_name}.pkl"
 
@@ -21,7 +31,21 @@ def predict_bookings(
     model: Pipeline,
     bookings: pd.DataFrame,
 ) -> pd.DataFrame:
-    """Predice la cancelación de nuevas reservas."""
+    """Predice la cancelación de nuevas reservas.
+
+    Args:
+        model (Pipeline):
+            Pipeline entrenado que incluye preprocesado + modelo.
+        bookings (pd.DataFrame):
+            Nuevas observaciones con las mismas variables predictoras
+            usadas durante el entrenamiento.
+
+    Return:
+        DataFrame con:
+        - prediction: clase predicha (0 o 1)
+        - prediction_label: etiqueta legible
+        - cancellation_probability: probabilidad de cancelación
+    """
 
     if not isinstance(bookings, pd.DataFrame):
         raise TypeError("bookings must be a DataFrame")
@@ -55,7 +79,18 @@ def predict_with_saved_model(
     model_name: str,
     bookings: pd.DataFrame,
 ) -> pd.DataFrame:
-    """Carga un modelo y realiza predicciones."""
+    """Carga un modelo y realiza predicciones.
+
+    Args:
+        model_name (str):
+            Nombre del modelo guardado en disco.
+        bookings (pd.DataFrame):
+            Nuevas reservas a predecir.
+
+    Return:
+        pd.DataFrame:
+            Resultado de las predicciones del modelo.
+    """
 
     model = load_model(model_name)
 
