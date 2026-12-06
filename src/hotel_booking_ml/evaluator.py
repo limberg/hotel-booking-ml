@@ -15,6 +15,7 @@ from sklearn.metrics import (
 from hotel_booking_ml.config import (
     FIGURES_DIR,
     METRICS_DIR,
+    PRIMARY_METRIC,
     PROJECT_ROOT,
     RESULTS_TABLE_PATH,
 )
@@ -255,3 +256,24 @@ def evaluate_models(
     print("Curva ROC comparativa generada.")
 
     return results_df
+
+
+def select_best_model(results_df: pd.DataFrame) -> str:
+    """Elige el mejor modelo según la métrica principal.
+
+    Args:
+        results_df (pd.DataFrame): Tabla de métricas de `evaluate_models`,
+            con un modelo por fila.
+
+    Returns:
+        str: Nombre del modelo con el valor más alto de PRIMARY_METRIC.
+    """
+    best_model_name = results_df[PRIMARY_METRIC].idxmax()
+    best_score = results_df.loc[best_model_name, PRIMARY_METRIC]
+
+    print(
+        f"Mejor modelo: {best_model_name} "
+        f"({PRIMARY_METRIC} = {best_score:.3f})"
+    )
+
+    return best_model_name

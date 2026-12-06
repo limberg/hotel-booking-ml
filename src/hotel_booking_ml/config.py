@@ -15,6 +15,7 @@ OUTPUTS_DIR = PROJECT_ROOT / "outputs"
 FIGURES_DIR = OUTPUTS_DIR / "figures"
 METRICS_DIR = OUTPUTS_DIR / "metrics"
 RESULTS_TABLE_PATH = METRICS_DIR / "resultados_modelos.csv"
+PRIMARY_METRIC = "f1_score"
 
 # Aleatoriedad y partición de los datos
 RANDOM_STATE = 42

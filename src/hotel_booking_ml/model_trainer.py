@@ -12,6 +12,7 @@ from sklearn.tree import DecisionTreeClassifier
 from xgboost import XGBClassifier
 
 from hotel_booking_ml.config import (
+    BEST_MODEL_PATH,
     LOGISTIC_REGRESSION_PARAMS,
     MODELS_TESTS_DIR,
     NEURAL_NETWORK_PARAMS,
@@ -24,7 +25,7 @@ from hotel_booking_ml.data_loader import (
     load_raw_data,
     split_data,
 )
-from hotel_booking_ml.evaluator import evaluate_models
+from hotel_booking_ml.evaluator import evaluate_models, select_best_model
 from hotel_booking_ml.neural_network import KerasNeuralNetwork
 from hotel_booking_ml.preprocessing import build_preprocessor
 
@@ -76,6 +77,26 @@ def save_model(modelo: Pipeline, nombre: str) -> Path:
     return ruta
 
 
+def save_best_model(modelo: Pipeline) -> Path:
+    """Guarda el mejor modelo como models/best_model.pkl.
+
+    Args:
+        modelo (Pipeline): Pipeline del mejor modelo (preprocesado + modelo).
+
+    Returns:
+        Path: Ruta del archivo .pkl guardado.
+    """
+    BEST_MODEL_PATH.parent.mkdir(parents=True, exist_ok=True)
+
+    joblib.dump(modelo, BEST_MODEL_PATH)
+    print(
+        "Mejor modelo guardado en: "
+        f"{BEST_MODEL_PATH.relative_to(PROJECT_ROOT)}"
+    )
+
+    return BEST_MODEL_PATH
+
+
 def train_model(
     nombre: str,
     estimador: BaseEstimator,
@@ -108,7 +129,8 @@ def train_model(
 
 
 def main() -> dict:
-    """Lanza el flujo completo: carga, limpieza, split y entrenamiento.
+    """Lanza el flujo completo: carga, limpieza, split, entrenamiento,
+    evaluación y selección del mejor modelo.
 
     Returns:
         dict: Nombre del modelo -> Pipeline entrenado.
@@ -139,6 +161,10 @@ def main() -> dict:
     # 6. Mostrar resultados
     print("\nResultados de la evaluación:")
     print(results_df.round(4))
+
+    # 7. Elegir el mejor modelo y guardarlo
+    mejor_modelo = select_best_model(results_df)
+    save_best_model(modelos_entrenados[mejor_modelo])
 
     return modelos_entrenados
 
