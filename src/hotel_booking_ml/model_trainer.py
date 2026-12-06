@@ -15,6 +15,7 @@ from hotel_booking_ml.config import (
     LOGISTIC_REGRESSION_PARAMS,
     MODELS_TESTS_DIR,
     NEURAL_NETWORK_PARAMS,
+    PROJECT_ROOT,
     RANDOM_STATE,
     XGBOOST_PARAMS,
 )
@@ -70,7 +71,7 @@ def save_model(modelo: Pipeline, nombre: str) -> Path:
 
     ruta = MODELS_TESTS_DIR / f"{nombre}.pkl"
     joblib.dump(modelo, ruta)
-    print(f"Modelo guardado en: {ruta}")
+    print(f"Modelo guardado en: {ruta.relative_to(PROJECT_ROOT)}")
 
     return ruta
 

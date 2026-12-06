@@ -15,6 +15,7 @@ from sklearn.metrics import (
 from hotel_booking_ml.config import (
     FIGURES_DIR,
     METRICS_DIR,
+    PROJECT_ROOT,
     RESULTS_TABLE_PATH,
 )
 
@@ -247,7 +248,10 @@ def evaluate_models(
         y_test,
     )
 
-    print(f"Métricas guardadas en: {RESULTS_TABLE_PATH}")
+    print(
+        "Métricas guardadas en: "
+        f"{RESULTS_TABLE_PATH.relative_to(PROJECT_ROOT)}"
+    )
     print("Curva ROC comparativa generada.")
 
     return results_df
