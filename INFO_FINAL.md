@@ -106,7 +106,7 @@ Entrenamos los 5 modelos con los mismos datos de train y el mismo preprocesado, 
 | XGBoost | 0,839 | 0,751 | 0,627 | 0,684 | 0,902 |
 | Red neuronal (Keras) | 0,843 | 0,751 | **0,648** | 0,696 | 0,906 |
 
-La accuracy sola no nos sirve, porque diciendo siempre "no cancela" ya se acierta un 72%. Por eso nos fijamos sobre todo en el F1 de las canceladas, que tiene en cuenta a la vez cuántas cancelaciones encuentra el modelo (recall) y cuántas veces acierta cuando dice que cancela (precision). Como segunda métrica usamos el AUC-ROC, que mide lo bien que ordena las reservas de más a menos riesgo sin depender del umbral de 0,5.
+La accuracy sola no nos sirve, porque diciendo siempre "no cancela" ya se acierta un 72%. Por eso la métrica principal es el **F1 de las canceladas**, que tiene en cuenta a la vez cuántas cancelaciones encuentra el modelo (recall) y cuántas veces acierta cuando dice que cancela (precision). Al hotel le importan los dos errores: si no ve una cancelación se queda con la habitación vacía, y si da una falsa alarma puede vender una habitación de más. Como métrica secundaria usamos el AUC-ROC, que mide lo bien que ordena las reservas de más a menos riesgo sin depender del umbral de 0,5.
 
 Las matrices de confusión de cada modelo y la curva ROC comparativa están en `outputs/figures/`.
 
@@ -120,7 +120,7 @@ Las matrices de confusión de cada modelo y la curva ROC comparativa están en `
 
 ### Elección final
 
-Elegimos el **Random Forest**, porque es el que tiene el F1 más alto (0,701) y también el AUC más alto (0,909), así que gana con las dos métricas. Además entrena rápido y con `feature_importances_` se puede ver qué variables pesan más.
+El script principal elige solo el modelo con el F1 más alto y lo guarda en `models/best_model.pkl`, que es el que usa el predictor. Sale el **Random Forest**, con un F1 de 0,701, y además también tiene el AUC más alto (0,909), así que gana con las dos métricas. Además entrena rápido y con `feature_importances_` se puede ver qué variables pesan más.
 
 Su matriz de confusión en test es:
 
@@ -131,7 +131,7 @@ Su matriz de confusión en test es:
 
 O sea, de 4.797 cancelaciones detecta 3.093 y se le escapan 1.704, y da 940 falsas alarmas.
 
-En las pruebas probamos también otros hiperparámetros y `GridSearchCV` para el Random Forest, pero salió peor que con los parámetros por defecto (F1 de 0,622). Al limitarle la profundidad se vuelve más prudente: cuando dice que cancela acierta más, pero se le escapan muchas más cancelaciones.
+En las pruebas probamos también otros hiperparámetros y `GridSearchCV` para el Random Forest, pero salió peor que con los parámetros por defecto (F1 de 0,622). Al limitarle la profundidad se vuelve más prudente, cuando dice que cancela acierta más, pero se le escapan muchas más cancelaciones.
 
 ## Reflexión crítica
 

@@ -81,17 +81,19 @@ uv sync
 uv run python -m hotel_booking_ml.model_trainer
 ```
 
-Este comando lanza todo el flujo: carga los datos, los limpia, los separa en train y test, entrena los 5 modelos, los guarda en `models/tests/` y los evalúa. Las métricas se guardan en `outputs/metrics/` y los gráficos en `outputs/figures/`.
+Este comando lanza todo el flujo: carga los datos, los limpia, los separa en train y test, entrena los 5 modelos, los guarda en `models/tests/` y los evalúa. Al final elige el mejor según el F1 y lo guarda en `models/best_model.pkl`. Las métricas se guardan en `outputs/metrics/` y los gráficos en `outputs/figures/`.
 
 ### Predecir reservas nuevas
 
 ```python
 from hotel_booking_ml.data_loader import load_raw_data
-from hotel_booking_ml.predictor import predict_with_saved_model
+from hotel_booking_ml.predictor import load_best_model, predict_bookings
 
 reservas = load_raw_data().head(5)
-print(predict_with_saved_model("random_forest", reservas))
+print(predict_bookings(load_best_model(), reservas))
 ```
+
+Esto usa el mejor modelo. Para probar otro, se puede usar `predict_with_saved_model("xgboost", reservas)` con su nombre.
 
 Las reservas pueden venir tal cual del CSV, el predictor ya las prepara antes de predecir. 
 
@@ -113,7 +115,7 @@ Resultados de los 5 modelos sobre el grupo de test:
 | XGBoost | 0,839 | 0,751 | 0,627 | 0,684 | 0,902 |
 | Red neuronal (Keras) | 0,843 | 0,751 | **0,648** | 0,696 | 0,906 |
 
-La accuracy sola no nos vale, porque si dijéramos siempre "no cancela" ya acertaríamos un 72%. Por eso nos fijamos sobre todo en el F1 de las canceladas y en el AUC-ROC.
+La accuracy sola no nos vale, porque si dijéramos siempre "no cancela" ya acertaríamos un 72%. Por eso la métrica principal es el **F1 de las canceladas**, que junta cuántas cancelaciones encuentra el modelo y cuántas veces acierta cuando dice que cancela. Como métrica secundaria miramos el AUC-ROC.
 
 En `notebooks/exploration/pruebas_modelos.ipynb` probamos otros hiperparámetros y `GridSearchCV` con la regresión logística, el árbol y el Random Forest. El árbol mejora bastante, pero el Random Forest con los parámetros por defecto sigue siendo el mejor.
 
