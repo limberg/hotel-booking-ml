@@ -12,6 +12,7 @@ from sklearn.tree import DecisionTreeClassifier
 from xgboost import XGBClassifier
 
 from hotel_booking_ml.config import (
+    LOGISTIC_REGRESSION_PARAMS,
     MODELS_TESTS_DIR,
     NEURAL_NETWORK_PARAMS,
     RANDOM_STATE,
@@ -35,14 +36,14 @@ def get_models() -> dict:
     """
     return {
         "logistic_regression": LogisticRegression(
-            max_iter=1000,
-            random_state=42,
+            **LOGISTIC_REGRESSION_PARAMS,
+            random_state=RANDOM_STATE,
         ),
         "decision_tree": DecisionTreeClassifier(
-            random_state=42,
+            random_state=RANDOM_STATE,
         ),
         "random_forest": RandomForestClassifier(
-            random_state=42,
+            random_state=RANDOM_STATE,
         ),
         "xgboost": XGBClassifier(
             **XGBOOST_PARAMS,

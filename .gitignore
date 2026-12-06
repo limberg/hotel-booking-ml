@@ -72,6 +72,3 @@ Thumbs.db
 # ==========================================
 tmp/
 temp/
-
-# Generated outputs
-outputs/

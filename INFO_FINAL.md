@@ -27,3 +27,69 @@ A nivel interpretativo, el EDA permite concluir que el problema está bien plant
 ## Conclusión
 
 El objetivo del proyecto es construir un sistema capaz de estimar el riesgo de cancelación de una reserva hotelera a partir de sus características. El análisis exploratorio confirma que el dataset es adecuado para este propósito y que existen patrones que pueden aprovecharse en modelos de Machine Learning para comparar distintos algoritmos y seleccionar el más efectivo.
+
+## Diseño del sistema
+
+El sistema se ha diseñado siguiendo una arquitectura modular para separar de forma clara las responsabilidades de cada componente. La estructura propuesta organiza el proyecto en una carpeta `src` con módulos específicos para configuración, carga de datos, preprocesamiento, entrenamiento, evaluación y predicción, además de una organización separada para los notebooks de exploración y resultados finales. 
+
+### Estructura general
+
+La solución se divide en tres niveles principales:
+
+- **Capa de datos y preparación**: se encarga de cargar el dataset, limpiar los registros y preparar las variables.
+- **Capa de modelado**: entrena varios clasificadores y guarda los modelos resultantes.
+- **Capa de evaluación e inferencia**: compara el rendimiento de los modelos y permite hacer predicciones sobre nuevas reservas.
+
+### Módulos principales
+
+#### `config.py`
+Centraliza rutas, constantes de columnas y parámetros de experimentación. Esta centralización facilita el mantenimiento del proyecto y evita repetir valores en distintos archivos.
+
+#### `data_loader.py`
+Se utiliza para cargar los datos y realizar la limpieza inicial. En esta fase se eliminan duplicados, se revisan columnas no útiles para el modelado y se prepara el dataset para el análisis posterior.
+
+#### `preprocessing.py`
+Contiene el preprocesamiento necesario para el modelado. En la implementación actual, el transformador se construye con `ColumnTransformer` y separa el tratamiento de variables numéricas, la variable `adr`, las variables binarias y las categóricas. Además, incorpora imputación, escalado y codificación one-hot.
+
+#### `model_trainer.py`
+Este módulo define los modelos a entrenar y el flujo principal de entrenamiento. La función `get_models()` devuelve el conjunto de clasificadores a probar, `train_model()` construye el pipeline completo con preprocesado y estimador, y `main()` coordina la carga, limpieza, partición y entrenamiento de los modelos.  
+
+#### `evaluator.py`
+Evalúa los modelos entrenados sobre el conjunto de prueba y calcula métricas como accuracy, precision, recall, F1-score y ROC-AUC. También genera matrices de confusión y curvas ROC comparativas para visualizar el comportamiento de cada algoritmo.
+
+#### `predictor.py`
+Permite cargar un modelo previamente guardado y realizar predicciones sobre nuevas reservas. Este módulo está pensado para la fase de inferencia y reutiliza el pipeline ya entrenado, incluyendo el preprocesamiento.
+
+### Organización de notebooks
+
+Los notebooks se dividen en dos carpetas:
+
+- **`notebooks/exploration/`**: contiene el análisis exploratorio inicial y las pruebas de modelos.
+- **`notebooks/finales/`**: contiene las versiones definitivas del análisis y la comparativa final de modelos.
+
+Esta separación permite distinguir entre el trabajo experimental y la documentación final del proyecto.
+
+### Flujo de ejecución
+
+El funcionamiento del sistema sigue el siguiente orden:
+
+1. Carga del dataset.
+2. Limpieza inicial de datos.
+3. División en conjuntos de entrenamiento y prueba.
+4. Construcción del preprocesamiento.
+5. Entrenamiento de los modelos.
+6. Evaluación sobre el conjunto de prueba.
+7. Guardado de métricas, figuras y modelos.
+8. Predicción sobre nuevas observaciones con el modelo seleccionado.
+
+### Beneficios del diseño
+
+Este diseño aporta varias ventajas:
+
+- **Modularidad**: cada archivo cumple una función concreta.
+- **Reutilización**: el mismo preprocesamiento se aplica a todos los modelos.
+- **Mantenibilidad**: los cambios en rutas, parámetros o columnas se realizan en un solo lugar.
+- **Trazabilidad**: los resultados de entrenamiento y evaluación se guardan en archivos separados.
+- **Escalabilidad**: permite añadir nuevos modelos o nuevos experimentos sin reescribir todo el proyecto.
+
+En conjunto, el diseño del sistema busca una solución clara, ordenada y reproducible para la predicción de cancelaciones hoteleras.

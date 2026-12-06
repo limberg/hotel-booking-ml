@@ -88,6 +88,70 @@ FEATURE_COLS = NUMERIC_COLS + BINARY_COLS + CATEGORICAL_COLS
 # Preprocesado
 ONEHOT_MIN_FREQUENCY = 100
 
+# Decision Tree
+EXPERIMENTAL_PARAMS_DECISION_TREE = {
+    "max_depth": 5,
+    "min_samples_leaf": 10,
+}
+
+# Random Forest
+EXPERIMENTAL_PARAMS_RANDOM_FOREST = {
+    "n_estimators": 200,
+    "max_depth": 10,
+    "min_samples_leaf": 5,
+    "n_jobs": -1,
+}
+
+# Logistic Regression
+# Base parameters
+LOGISTIC_REGRESSION_PARAMS = {
+    "max_iter": 1000,
+}
+# Experimental parameters
+EXPERIMENTAL_PARAMS_LOGISTIC_REGRESSION = {
+    "max_iter": 2000,
+    "C": 0.5,
+}
+
+# =====================================================
+# GRID SEARCH CONFIGURATION
+# =====================================================
+
+# Decision Tree
+PARAM_GRID_DECISION_TREE = {
+    "model__max_depth": [3, 5, 7, 10, None],
+    "model__min_samples_leaf": [1, 5, 10],
+    "model__min_samples_split": [2, 5, 10],
+}
+
+# Random Forest
+PARAM_GRID_RANDOM_FOREST = {
+    "model__n_estimators": [100, 200],
+    "model__max_depth": [10, 15],
+    "model__min_samples_split": [2, 10],
+    "model__min_samples_leaf": [1, 5],
+}
+
+# Logistic Regression
+PARAM_GRID_LOGISTIC_REGRESSION = {
+    "model__C": [0.01, 0.1, 1.0, 10.0],
+    "model__solver": ["lbfgs", "liblinear"],
+}
+
+# GridSearchCV general configuration
+GRID_SEARCH_CV = 5
+GRID_SEARCH_SCORING = "f1"
+GRID_SEARCH_N_JOBS = -1
+GRID_SEARCH_VERBOSE = 1
+
+# RandomizedSearchCV
+RANDOM_SEARCH_N_ITER = 5
+RANDOM_SEARCH_SCORING = "f1"
+RANDOM_SEARCH_CV = 2
+RANDOM_SEARCH_N_JOBS = 1
+RANDOM_SEARCH_VERBOSE = 2
+
+
 XGBOOST_PARAMS = {
     "n_estimators": 300,
     "max_depth": 3,
