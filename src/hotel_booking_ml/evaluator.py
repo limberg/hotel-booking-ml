@@ -284,13 +284,13 @@ def get_feature_importances(model: BaseEstimator) -> pd.Series:
     """Obtiene la importancia de cada variable de un modelo de árboles.
 
     Args:
-        model (BaseEstimator): Pipeline entrenado (preprocesado + modelo)
-            cuyo modelo tenga `feature_importances_`.
+        model (BaseEstimator): Pipeline entrenado cuyo modelo tenga 
+        `feature_importances_`.
 
     Returns:
         pd.Series: Importancia de cada variable, de mayor a menor.
     """
-    # Nombres de las columnas después del preprocesado (154 con el one-hot)
+    # Nombres de las columnas después del preprocesado
     feature_names = model.named_steps["preprocessor"].get_feature_names_out()
 
     # Quitamos el prefijo del bloque, por ejemplo "numeric__lead_time"
@@ -308,10 +308,9 @@ def plot_feature_importances(model: BaseEstimator, model_name: str) -> None:
     """Genera y guarda el gráfico de las variables más importantes.
 
     Args:
-        model (BaseEstimator): Pipeline entrenado (preprocesado + modelo)
-            cuyo modelo tenga `feature_importances_`.
-        model_name (str): Nombre del modelo, usado para el título y el
-            nombre del archivo.
+        model (BaseEstimator): Pipeline entrenado cuyo modelo tenga 
+        `feature_importances_`.
+        model_name (str): Nombre del modelo.
 
     Returns:
         None: Solo guarda la figura en la carpeta FIGURES_DIR.
