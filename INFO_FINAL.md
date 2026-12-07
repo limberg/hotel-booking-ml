@@ -122,6 +122,8 @@ Las matrices de confusión de cada modelo y la curva ROC comparativa están en `
 
 El script principal elige solo el modelo con el F1 más alto y lo guarda en `models/best_model.pkl`, que es el que usa el predictor. Sale el **Random Forest**, con un F1 de 0,701, y además también tiene el AUC más alto (0,909), así que gana con las dos métricas. Además entrena rápido y con `feature_importances_` se puede ver qué variables pesan más.
 
+Las que más usa son la antelación (`lead_time`, 12,5%), el precio por noche (`adr`, 8,2%), el día del mes de llegada, las peticiones especiales y si la reserva es de Portugal. Cuadra con lo que vimos en el EDA. El gráfico está en `outputs/figures/random_forest_feature_importances.png`.
+
 Su matriz de confusión en test es:
 
 | | Predice no cancela | Predice cancela |
