@@ -1,3 +1,8 @@
+## Roles
+
+- **Julio Limberg Rivera Ricaldes:** estructura del repositorio y entorno, EDA inicial, modelos de regresión logística, árbol de decisión y Random Forest, optimización de hiperparámetros con GridSearchCV, evaluación con métricas, matrices de confusión y curva ROC, predictor, informe: justificación, EDA y diseño del sistema.
+- **Jorge Veiga Chouciño:** limpieza y preparación de datos, preprocesado con ColumnTransformer, script principal de entrenamiento con Pipeline, modelos XGBoost y red neuronal con Keras, notebook de comparativa de modelos, README, informe.
+
 ## Justificación del problema
 
 El proyecto se centra en un problema de clasificación binaria, cuyo objetivo es predecir si una reserva hotelera será cancelada o no. Esta elección permite abordar una necesidad real de negocio: anticipar cancelaciones para mejorar la planificación de la ocupación, la gestión operativa y la toma de decisiones del hotel. El documento de la práctica especifica precisamente que se debe diseñar un sistema automático para entrenar, evaluar y comparar distintos modelos de clasificación binaria.
