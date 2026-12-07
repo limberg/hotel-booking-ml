@@ -18,6 +18,7 @@ from hotel_booking_ml.config import (
     PRIMARY_METRIC,
     PROJECT_ROOT,
     RESULTS_TABLE_PATH,
+    TOP_FEATURES,
 )
 
 
@@ -277,3 +278,61 @@ def select_best_model(results_df: pd.DataFrame) -> str:
     )
 
     return best_model_name
+
+
+def get_feature_importances(model: BaseEstimator) -> pd.Series:
+    """Obtiene la importancia de cada variable de un modelo de árboles.
+
+    Args:
+        model (BaseEstimator): Pipeline entrenado (preprocesado + modelo)
+            cuyo modelo tenga `feature_importances_`.
+
+    Returns:
+        pd.Series: Importancia de cada variable, de mayor a menor.
+    """
+    # Nombres de las columnas después del preprocesado (154 con el one-hot)
+    feature_names = model.named_steps["preprocessor"].get_feature_names_out()
+
+    # Quitamos el prefijo del bloque, por ejemplo "numeric__lead_time"
+    feature_names = [name.split("__", 1)[1] for name in feature_names]
+
+    importances = pd.Series(
+        model.named_steps["model"].feature_importances_,
+        index=feature_names,
+    )
+
+    return importances.sort_values(ascending=False)
+
+
+def plot_feature_importances(model: BaseEstimator, model_name: str) -> None:
+    """Genera y guarda el gráfico de las variables más importantes.
+
+    Args:
+        model (BaseEstimator): Pipeline entrenado (preprocesado + modelo)
+            cuyo modelo tenga `feature_importances_`.
+        model_name (str): Nombre del modelo, usado para el título y el
+            nombre del archivo.
+
+    Returns:
+        None: Solo guarda la figura en la carpeta FIGURES_DIR.
+    """
+    FIGURES_DIR.mkdir(parents=True, exist_ok=True)
+
+    # Nos quedamos con las TOP_FEATURES más importantes
+    top_importances = get_feature_importances(model).head(TOP_FEATURES)
+
+    fig, ax = plt.subplots(figsize=(8, 6))
+
+    # Las ordenamos al revés para que la más importante salga arriba
+    top_importances.sort_values().plot(kind="barh", ax=ax)
+
+    ax.set_title(f"Variables más importantes - {model_name}")
+    ax.set_xlabel("Importancia")
+
+    fig.tight_layout()
+
+    fig.savefig(FIGURES_DIR / f"{model_name}_feature_importances.png")
+
+    plt.close(fig)
+
+    print("Gráfico de importancias generado.")

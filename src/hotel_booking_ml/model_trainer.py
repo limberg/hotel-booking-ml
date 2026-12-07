@@ -25,7 +25,11 @@ from hotel_booking_ml.data_loader import (
     load_raw_data,
     split_data,
 )
-from hotel_booking_ml.evaluator import evaluate_models, select_best_model
+from hotel_booking_ml.evaluator import (
+    evaluate_models,
+    plot_feature_importances,
+    select_best_model,
+)
 from hotel_booking_ml.neural_network import KerasNeuralNetwork
 from hotel_booking_ml.preprocessing import build_preprocessor
 
@@ -165,6 +169,11 @@ def main() -> dict:
     # 7. Elegir el mejor modelo y guardarlo
     mejor_modelo = select_best_model(results_df)
     save_best_model(modelos_entrenados[mejor_modelo])
+
+    # 8. Importancia de las variables del Random Forest
+    plot_feature_importances(
+        modelos_entrenados["random_forest"], "random_forest"
+    )
 
     return modelos_entrenados
 

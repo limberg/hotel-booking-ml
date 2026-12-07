@@ -17,6 +17,9 @@ METRICS_DIR = OUTPUTS_DIR / "metrics"
 RESULTS_TABLE_PATH = METRICS_DIR / "resultados_modelos.csv"
 PRIMARY_METRIC = "f1_score"
 
+# Número de variables que se muestran en el gráfico de importancias
+TOP_FEATURES = 15
+
 # Aleatoriedad y partición de los datos
 RANDOM_STATE = 42
 TEST_SIZE = 0.2
