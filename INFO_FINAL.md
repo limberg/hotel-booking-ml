@@ -104,7 +104,7 @@ Entrenamos los 5 modelos con los mismos datos de train y el mismo preprocesado, 
 | Árbol de decisión | 0,800 | 0,641 | 0,632 | 0,637 | 0,750 |
 | **Random Forest** | **0,847** | **0,767** | 0,645 | **0,701** | **0,909** |
 | XGBoost | 0,839 | 0,751 | 0,627 | 0,684 | 0,902 |
-| Red neuronal (Keras) | 0,843 | 0,751 | **0,648** | 0,696 | 0,906 |
+| Red neuronal (Keras) | 0,844 | 0,748 | **0,656** | 0,699 | 0,906 |
 
 La accuracy sola no nos sirve, porque diciendo siempre "no cancela" ya se acierta un 72%. Por eso la métrica principal es el **F1 de las canceladas**, que tiene en cuenta a la vez cuántas cancelaciones encuentra el modelo (recall) y cuántas veces acierta cuando dice que cancela (precision). Al hotel le importan los dos errores: si no ve una cancelación se queda con la habitación vacía, y si da una falsa alarma puede vender una habitación de más. Como métrica secundaria usamos el AUC-ROC, que mide lo bien que ordena las reservas de más a menos riesgo sin depender del umbral de 0,5.
 
@@ -116,7 +116,7 @@ Las matrices de confusión de cada modelo y la curva ROC comparativa están en `
 - **Árbol de decisión:** tiene el AUC más bajo (0,750). Lo dejamos crecer sin límite de profundidad y se aprende demasiado bien el train. En las pruebas con `GridSearchCV` la mejor profundidad fue 10 y el F1 subió a 0,670 y el AUC a 0,889, lo que confirma que el problema era ese.
 - **Random Forest:** junta muchos árboles entrenados con partes distintas de los datos y hace que voten, así se compensan los errores de cada árbol. Es el mejor en F1, AUC, accuracy y precision.
 - **XGBoost:** va muy cerca del Random Forest. Seguramente jugando con más hiperparámetros podría mejorar.
-- **Red neuronal:** también muy cerca, y es la que más cancelaciones encuentra (recall de 0,648). Paró sola en la época 24 por el EarlyStopping. El problema es que tarda más en entrenar y es más difícil de explicar.
+- **Red neuronal:** también muy cerca, y es la que más cancelaciones encuentra (recall de 0,656). Paró sola en la época 24 por el EarlyStopping. El problema es que tarda más en entrenar y es más difícil de explicar.
 
 ### Elección final
 

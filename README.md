@@ -2,8 +2,8 @@
 
 ## Autores
 
-- Jorge Veiga
-- Julio Limberg
+- Jorge Veiga Chouciño
+- Julio Limberg Rivera Ricaldes
 
 ## Problema de negocio
 
@@ -75,6 +75,8 @@ cd hotel-booking-ml
 uv sync
 ```
 
+`uv sync` crea el entorno virtual `.venv` e instala las librerías.
+
 ### Entrenar y evaluar los modelos
 
 ```bash
@@ -113,7 +115,7 @@ Resultados de los 5 modelos sobre el grupo de test:
 | Árbol de decisión | 0,800 | 0,641 | 0,632 | 0,637 | 0,750 |
 | **Random Forest** | **0,847** | **0,767** | 0,645 | **0,701** | **0,909** |
 | XGBoost | 0,839 | 0,751 | 0,627 | 0,684 | 0,902 |
-| Red neuronal (Keras) | 0,843 | 0,751 | **0,648** | 0,696 | 0,906 |
+| Red neuronal (Keras) | 0,844 | 0,748 | **0,656** | 0,699 | 0,906 |
 
 La accuracy sola no nos vale, porque si dijéramos siempre "no cancela" ya acertaríamos un 72%. Por eso la métrica principal es el **F1 de las canceladas**, que junta cuántas cancelaciones encuentra el modelo y cuántas veces acierta cuando dice que cancela. Como métrica secundaria miramos el AUC-ROC.
 
