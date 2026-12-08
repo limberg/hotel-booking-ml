@@ -1,6 +1,6 @@
 ## Roles
 
-- **Julio Limberg Rivera Ricaldes:** estructura del repositorio y entorno, EDA inicial, modelos de regresión logística, árbol de decisión y Random Forest, optimización de hiperparámetros con GridSearchCV, evaluación con métricas, matrices de confusión y curva ROC, predictor, informe: justificación, EDA y diseño del sistema.
+- **Julio Limberg Rivera Ricaldes:** estructura del repositorio y entorno, EDA inicial, modelos de regresión logística, árbol de decisión y Random Forest, optimización de hiperparámetros con GridSearchCV y RandomizedSearchCV,  evaluación con métricas, matrices de confusión y curva ROC, predictor, informe: justificación, EDA y diseño del sistema.
 - **Jorge Veiga Chouciño:** limpieza y preparación de datos, preprocesado con ColumnTransformer, script principal de entrenamiento con Pipeline, modelos XGBoost y red neuronal con Keras, notebook de comparativa de modelos, README, informe.
 
 ## Justificación del problema
@@ -119,7 +119,7 @@ Las matrices de confusión de cada modelo y la curva ROC comparativa están en `
 
 - **Regresión logística:** es la que menos cancelaciones encuentra (recall de 0,51). Es un modelo lineal y seguramente aquí las relaciones entre las variables y la cancelación no lo son tanto.
 - **Árbol de decisión:** tiene el AUC más bajo (0,750). Lo dejamos crecer sin límite de profundidad y se aprende demasiado bien el train. En las pruebas con `GridSearchCV` la mejor profundidad fue 10 y el F1 subió a 0,670 y el AUC a 0,889, lo que confirma que el problema era ese.
-- **Random Forest:** junta muchos árboles entrenados con partes distintas de los datos y hace que voten, así se compensan los errores de cada árbol. Es el mejor en F1, AUC, accuracy y precision.
+- **Random Forest:** junta muchos árboles entrenados con partes distintas de los datos y hace que voten, así se compensan los errores de cada árbol. Es el mejor en F1, AUC, accuracy y precision. En las pruebas se uso `RandomizedSearchCV` pero aun asi no supero a los parametros predeterminados.
 - **XGBoost:** va muy cerca del Random Forest. Seguramente jugando con más hiperparámetros podría mejorar.
 - **Red neuronal:** también muy cerca, y es la que más cancelaciones encuentra (recall de 0,656). Paró sola en la época 24 por el EarlyStopping. El problema es que tarda más en entrenar y es más difícil de explicar.
 
@@ -138,7 +138,7 @@ Su matriz de confusión en test es:
 
 O sea, de 4.797 cancelaciones detecta 3.093 y se le escapan 1.704, y da 940 falsas alarmas.
 
-En las pruebas probamos también otros hiperparámetros y `GridSearchCV` para el Random Forest, pero salió peor que con los parámetros por defecto (F1 de 0,622). Al limitarle la profundidad se vuelve más prudente, cuando dice que cancela acierta más, pero se le escapan muchas más cancelaciones.
+En las pruebas probamos también otros hiperparámetros, `GridSearchCV` para Decission Tree y `RandomizedSearchCV` para el Random Forest, pero salió peor que con los parámetros por defecto (F1 de 0,622). Al limitarle la profundidad se vuelve más prudente, cuando dice que cancela acierta más, pero se le escapan muchas más cancelaciones.
 
 ## Reflexión crítica
 
