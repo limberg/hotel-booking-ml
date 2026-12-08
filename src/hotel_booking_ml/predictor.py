@@ -2,7 +2,7 @@ import joblib
 import pandas as pd
 from sklearn.pipeline import Pipeline
 
-from hotel_booking_ml.config import MODELS_TESTS_DIR
+from hotel_booking_ml.config import BEST_MODEL_PATH, MODELS_TESTS_DIR
 from hotel_booking_ml.data_loader import prepare_features
 
 
@@ -25,6 +25,18 @@ def load_model(model_name: str) -> Pipeline:
         raise FileNotFoundError(f"Model not found: {model_path}")
 
     return joblib.load(model_path)
+
+
+def load_best_model() -> Pipeline:
+    """Carga el mejor modelo, el que elige el entrenamiento.
+
+    Returns:
+        Pipeline: Pipeline del mejor modelo guardado en best_model.pkl.
+    """
+    if not BEST_MODEL_PATH.exists():
+        raise FileNotFoundError(f"Model not found: {BEST_MODEL_PATH}")
+
+    return joblib.load(BEST_MODEL_PATH)
 
 
 def predict_bookings(
