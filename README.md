@@ -119,7 +119,7 @@ Resultados de los 5 modelos sobre el grupo de test:
 
 La accuracy sola no nos vale, porque si dijéramos siempre "no cancela" ya acertaríamos un 72%. Por eso la métrica principal es el **F1 de las canceladas**, que junta cuántas cancelaciones encuentra el modelo y cuántas veces acierta cuando dice que cancela. Como métrica secundaria miramos el AUC-ROC.
 
-En `notebooks/exploration/pruebas_modelos.ipynb` probamos otros hiperparámetros y `GridSearchCV` con la regresión logística, el árbol y el Random Forest. El árbol mejora bastante, pero el Random Forest con los parámetros por defecto sigue siendo el mejor.
+En `notebooks/exploration/pruebas_modelos.ipynb` probamos otros hiperparámetros, `GridSearchCV` con la regresión logística y el árbol, y `RandomizedSearchCV` con el Random Forest. El árbol mejora bastante, pero el Random Forest con los parámetros por defecto sigue siendo el mejor.
 
 ## Conclusiones
 
